@@ -10,6 +10,10 @@ export function dartoFreshLine(fruits: number): string {
   return `Fresh fruit! I'll buy your ${fruits} ${fruits === 1 ? 'fruit' : 'fruits'}. Tap Sell!`;
 }
 
+/** The hackathon demo is over (game server switched off, 2026-12-12): shown on the sign-in page and
+ * instead of the "Can't reach the game server" message. */
+export const DEMO_ENDED = 'NEARvest hackathon demo has ended. Thanks for playing!';
+
 /** Mr. Darto introduces himself only the first time (per garden, this browser). */
 export const DARTO_INTRO = "Welcome, farmer! I'm Mr. Darto. Show me what you've got!";
 

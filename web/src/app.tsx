@@ -4,6 +4,7 @@ import type { ComponentChildren } from 'preact';
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { activityLabel, api, ApiError, hasToken, setToken, type Activity, type ArenaInvite, type DuelView, type GameState, type MatchView, type JudgeStep, type Quality, type TutorialStep, type ServerConfig, type Species } from './api';
 import { DartoHead } from './art/darto';
+import { DEMO_ENDED } from './text';
 import { LOOK_LABEL, lookOf, lookText, WEATHER_ICON, withWeather, type WeatherLook } from './weather';
 import { lockedFraction, phaseOf } from './art/backdrop';
 
@@ -834,12 +835,10 @@ export function App() {
             <p class="muted small">Start the server with "npm run dev" in the server folder, then reload.</p>
           </>
         ) : (
-          // Players: a friendly message and a way to try again (no technical details).
+          // Players: the demo-ended note (no technical details).
           <>
-            <p class="error-text">Can't reach the game server right now. Please try again in a moment.</p>
-            <button class="btn btn-mint" onClick={() => location.reload()}>
-              Try again
-            </button>
+            {/* The hackathon demo has ended and the game server is off: no "try again". */}
+            <p class="demo-ended">{DEMO_ENDED}</p>
           </>
         )}
       </main>
@@ -1764,6 +1763,7 @@ function Login({ config, onLoggedIn, onHelp }: { config: ServerConfig; onLoggedI
       <header class="login-head">
         <h1 class="logo">NEARvest</h1>
         <p class="tagline">Grow. Harvest. Own.</p>
+        <p class="demo-ended">{DEMO_ENDED}</p>
       </header>
       <div class="login-gap" aria-hidden="true" />
 

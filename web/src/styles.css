@@ -3565,6 +3565,17 @@ input:focus-visible {
   margin: 0;
 }
 
+/* "NEARvest hackathon demo has ended." (sign-in page and the no-server screen). */
+.demo-ended {
+  margin: 0;
+  padding: 4px 12px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--paper-light);
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+  text-align: center;
+}
+
 .login-gap {
   flex: 1 1 0;
   min-height: 16px;
